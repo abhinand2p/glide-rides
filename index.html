@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glide Rides | Chauffeured rides across the Emirates</title>
+<meta name="description" content="Airport transfers, intercity journeys and hourly chauffeurs across the UAE.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c0f'/%3E%3Cpath d='M5 21C12 21 12 11 19 11h8' fill='none' stroke='%23ffae3b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+
+<header class="nav" id="nav">
+  <a class="wordmark" href="#top" aria-label="Glide Rides, back to top">Glide Rides</a>
+  <nav id="menu" aria-label="Main">
+    <a href="#airport">Airport</a>
+    <a href="#intercity">Intercity</a>
+    <a href="#hourly">Hourly</a>
+    <a href="#fleet">Fleet</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn btn-small" href="#book">Book a ride</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+ <div class="pin" id="pin">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-space" id="wordSpace"></div>
+  <div class="wrap hero-content" id="heroContent">
+    <div class="hero-copy">
+      <h1>Your chauffeur across the&nbsp;Emirates</h1>
+      <p>Airport pickups, city-to-city drives and a car by the hour, at a fare you see before you book.</p>
+      <button class="quiet" id="replay" type="button">Replay the drive</button>
+    </div>
+
+    <form class="booking" id="book" novalidate>
+      <div class="tabs" role="tablist" aria-label="Type of ride">
+        <button type="button" role="tab" id="tab-airport" data-tab="airport" aria-controls="panel-airport" aria-selected="true">Airport transfer</button>
+        <button type="button" role="tab" id="tab-intercity" data-tab="intercity" aria-controls="panel-intercity" aria-selected="false" tabindex="-1">Intercity</button>
+        <button type="button" role="tab" id="tab-hourly" data-tab="hourly" aria-controls="panel-hourly" aria-selected="false" tabindex="-1">Hourly chauffeur</button>
+        <span class="tab-ink" aria-hidden="true"></span>
+      </div>
+      <div class="booking-row">
+        <div class="fields" role="tabpanel" id="panel-airport" aria-labelledby="tab-airport">
+          <label>Direction<select id="aDir"><option value="from">Pick me up at the airport</option><option value="to">Take me to the airport</option></select></label>
+          <label>Airport<select id="aPort"></select></label>
+          <label><span id="aAreaLabel">Drop-off</span><select id="aArea"></select></label>
+        </div>
+        <div class="fields" role="tabpanel" id="panel-intercity" aria-labelledby="tab-intercity" hidden>
+          <label>From<select id="iFrom"></select></label>
+          <label>To<select id="iTo"></select></label>
+        </div>
+        <div class="fields" role="tabpanel" id="panel-hourly" aria-labelledby="tab-hourly" hidden>
+          <label>Pickup city<select id="hCity"></select></label>
+          <label>Hours<select id="hHours"></select></label>
+        </div>
+        <div class="fields shared">
+          <label>Date and time<input type="datetime-local" id="when" required></label>
+          <label>Car<select id="car"></select></label>
+        </div>
+        <div class="fare">
+          <span class="fare-label">Sample fare</span>
+          <output id="fare" aria-live="polite">AED 0</output>
+        </div>
+        <button class="btn" type="submit">Reserve</button>
+      </div>
+      <p class="form-msg" id="formMsg" role="alert"></p>
+    </form>
+  </div>
+  <div class="dawn" id="dawn">
+    <p id="dawnLine">City behind you. Road ahead.</p>
+    <svg id="rear" viewBox="0 0 240 172" aria-hidden="true">
+      <defs>
+        <linearGradient id="rb" x2="0" y2="1"><stop stop-color="#3b414d"/><stop offset=".35" stop-color="#181b22"/><stop offset="1" stop-color="#07080a"/></linearGradient>
+        <linearGradient id="rw" x2="0" y2="1"><stop stop-color="#8c8791"/><stop offset=".5" stop-color="#3a3d49"/><stop offset="1" stop-color="#14161c"/></linearGradient>
+        <radialGradient id="rg1"><stop stop-color="#ff3a1c" stop-opacity=".75"/><stop offset="1" stop-color="#ff3a1c" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="120" cy="160" rx="118" ry="9" fill="#04050799"/>
+      <rect x="30" y="118" width="34" height="42" rx="8" fill="#050608"/><rect x="176" y="118" width="34" height="42" rx="8" fill="#050608"/>
+      <path d="M52 60C62 26 74 12 120 12s58 14 68 48Z" fill="#101218"/>
+      <path d="M64 56C72 30 82 20 120 20s48 10 56 36Z" fill="url(#rw)"/>
+      <path d="M12 66c0-7 14-9 20-5l6 6-22 5Zm216 0c0-7-14-9-20-5l-6 6 22 5Z" fill="#15171d"/>
+      <path d="M18 92c2-22 18-34 36-37 40-5 92-5 132 0 18 3 34 15 36 37v38c0 10-8 15-18 15H36c-10 0-18-5-18-15Z" fill="url(#rb)"/>
+      <path d="M40 63c44-7 116-7 160 0" fill="none" stroke="#a5a0a6" stroke-opacity=".6" stroke-width="1.6"/>
+      <path d="M24 87c60-7 132-7 192 0" fill="none" stroke="#ff4a28" stroke-width="5" stroke-linecap="round"/><path d="M26 87c12-1.500 24-2.500 36-3M214 87c-12-1.500-24-2.500-36-3" fill="none" stroke="#ffd0b8" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="38" cy="88" rx="44" ry="26" fill="url(#rg1)"/><ellipse cx="202" cy="88" rx="44" ry="26" fill="url(#rg1)"/>
+      <rect x="92" y="100" width="56" height="16" rx="3" fill="#d9d2c4"/><text x="120" y="112" text-anchor="middle" font-size="10.500" font-weight="700" fill="#17150f" font-family="sans-serif">GLIDE</text>
+      <path d="M36 131h168" stroke="#4a4e59" stroke-width="2"/>
+    </svg>
+  </div>
+ </div>
+</section>
+
+<section class="airport" id="airport">
+  <div class="wrap airport-grid">
+    <div class="intro">
+      <h2>Your flight is late. Your driver already knows.</h2>
+      <p>We follow the flight, not the clock. Drag the delay and watch the pickup move with it, at the same fare.</p>
+    </div>
+    <div class="board" aria-label="Example arrivals board">
+      <div class="board-row board-head"><span>Flight</span><span>From</span><span>Lands</span><span>Status</span></div>
+      <div class="board-row board-main">
+        <span class="flap" data-flap="GL 218"></span>
+        <span class="flap" data-flap="LONDON"></span>
+        <span class="flap amber" id="fLand" data-flap="14:20"></span>
+        <span class="flap" id="fStatus" data-flap="ON TIME"></span>
+      </div>
+    </div>
+    <div class="flight">
+      <svg id="flightSvg" viewBox="0 0 1200 260" role="img" aria-label="A plane descending towards the airport as the delay changes">
+        <path class="fl-path" id="flPath" d="M20 36 C 380 36 560 60 760 150 S 1010 214 1180 214"/>
+        <path class="fl-done" id="flDone" d="M20 36 C 380 36 560 60 760 150 S 1010 214 1180 214"/>
+        <g class="runway"><path d="M900 226H1190"/><path class="dash" d="M910 238H1180"/></g>
+        <g id="plane"><g transform="scale(1.35)"><path d="M26 0C26-3 20-5 12-5H4L-9-24h-6l7 19h-10l-6-8h-5l3 11-1 2 1 2-3 11h5l6-8h10l-7 19h6L4 5h8c8 0 14-2 14-5Z"/></g></g>
+      </svg>
+      <label class="slider"><span>Flight delay <b id="delayOut">On time</b></span>
+        <input type="range" id="delay" min="0" max="180" step="5" value="0"></label>
+    </div>
+    <dl class="moments">
+      <div><dt>Lands</dt><dd id="mLand">14:20</dd></div>
+      <div><dt>Chauffeur in arrivals</dt><dd id="mChauf">14:40</dd></div>
+      <div><dt>Free waiting until</dt><dd id="mWait">15:20</dd></div>
+      <div><dt>Extra to pay</dt><dd>AED 0</dd></div>
+    </dl>
+    <div class="signage">
+      <div>
+        <h3>Look for your name</h3>
+        <p>Your chauffeur waits in arrivals with a sign and takes the bags. Type a name to see it.</p>
+        <label class="line-input">Name on the sign<input id="signName" maxlength="22" autocomplete="off" placeholder="Your name"></label>
+        <button class="btn" type="button" data-book="airport">Book an airport transfer</button>
+      </div>
+      <div class="sign" aria-hidden="true"><div class="sign-face"><small>Glide Rides</small><strong id="signText">Your name</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="intercity" id="intercity">
+  <div class="wrap map-grid">
+    <div class="map-side">
+      <h2>Seven emirates, one back seat.</h2>
+      <p>Tap a city to start, then another to finish.</p>
+      <div class="route" aria-live="polite">
+        <div class="route-ends"><span id="rFrom">Dubai</span><i aria-hidden="true"></i><span id="rTo">Abu Dhabi</span></div>
+        <dl>
+          <div><dt>Distance</dt><dd id="rKm"></dd></div>
+          <div><dt>Drive</dt><dd id="rTime"></dd></div>
+          <div><dt>Sample fare</dt><dd id="rFare"></dd></div>
+        </dl>
+      </div>
+      <div class="row"><button class="btn" type="button" data-book="intercity">Book this route</button><button class="quiet" type="button" id="swap">Swap direction</button></div>
+    </div>
+    <div class="map"><svg id="map" viewBox="0 0 820 720" role="group" aria-label="Map of UAE cities. Choose a start and an end."></svg></div>
+  </div>
+</section>
+
+<section class="hourly" id="hourly">
+  <div class="wrap hour-grid">
+    <div class="dial-wrap">
+      <svg id="dial" viewBox="0 0 520 520">
+        <circle class="d-track" cx="260" cy="260" r="205"/>
+        <g id="dTicks"></g>
+        <path class="d-arc" id="dArc"/>
+        <g id="dKnob" tabindex="0" role="slider" aria-label="Hours with your chauffeur" aria-valuemin="3" aria-valuemax="12" aria-valuenow="6">
+          <circle class="hit" r="44"/><circle class="k1" r="27"/><path class="k2" d="M-6 -5 0 -11 6 -5M-6 5 0 11 6 5"/>
+        </g>
+      </svg>
+      <div class="dial-mid"><strong id="dHours">6</strong><span>hours</span><b id="dFare"></b></div>
+    </div>
+    <div>
+      <h2>Keep the car. Change the plan.</h2>
+      <p>One chauffeur stays with you all day. Turn the dial to see how far the hours go.</p>
+      <ol class="plan" id="plan"></ol>
+      <button class="btn" type="button" data-book="hourly" id="dBtn">Book 6 hours</button>
+    </div>
+  </div>
+</section>
+
+<section class="fleet" id="fleet">
+  <div class="wrap">
+    <div class="fleet-head">
+      <h2>Pick your seat</h2>
+      <div class="car-tabs" role="group" aria-label="Choose a car" id="carTabs"></div>
+    </div>
+  </div>
+  <div class="stage" id="stage"><div class="floor" aria-hidden="true"></div><div class="car-slot" id="carSlot"></div></div>
+  <div class="wrap fleet-foot">
+    <div class="fleet-info" aria-live="polite"><h3 id="cName"></h3><p id="cDesc"></p></div>
+    <dl class="specs"><div><dt>Guests</dt><dd id="cSeats"></dd></div><div><dt>Large bags</dt><dd id="cBags"></dd></div><div><dt>From, per hour</dt><dd id="cRate"></dd></div></dl>
+    <div class="fleet-ctl">
+      <div class="swatches" id="swatches" role="group" aria-label="Paint colour"></div>
+      <button class="quiet dark" id="lights" type="button" aria-pressed="false">Turn on headlights</button>
+      <button class="btn btn-dark" type="button" id="pickCar">Ride in this car</button>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <div class="wrap faq-grid">
+    <h2>Before you ride</h2>
+    <div>
+      <details open><summary>Is the fare fixed?</summary><p>Yes. The fare shown when you book covers the car, chauffeur, fuel and tolls on the agreed route.</p></details>
+      <details><summary>What happens if my flight is delayed?</summary><p>Your pickup moves to match the landing time. You have 60 minutes of free waiting from the moment you land.</p></details>
+      <details><summary>Can I add a stop?</summary><p>On an hourly booking, stop as often as you like. On a transfer, add the stop when you book so it is in the fare.</p></details>
+      <details><summary>Can I cancel?</summary><p>Cancel free of charge up to 24 hours before pickup.</p></details>
+      <details><summary>Do you have child seats?</summary><p>Yes, on request. Tell us the child's age and we will fit the right seat before pickup.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="foot-line">Where to?</p>
+    <div class="foot-links">
+      <button type="button" data-book="airport">Airport transfer</button>
+      <button type="button" data-book="intercity">Intercity</button>
+      <button type="button" data-book="hourly">Hourly chauffeur</button>
+    </div>
+    <p class="fine">Glide Rides. Design preview: fares, times and policies are samples, and bookings are not sent.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="dlgForm" novalidate>
+    <h2 id="dlgTitle">Review your ride</h2>
+    <dl id="dlgSum"></dl>
+    <label class="line-input">Name for the booking<input id="dlgName" autocomplete="name" maxlength="40"></label>
+    <p class="form-msg" id="dlgMsg" role="alert"></p>
+    <div class="row"><button class="btn" type="submit">Confirm demo booking</button><button class="quiet" type="button" data-close>Go back</button></div>
+  </form>
+  <div id="dlgDone" hidden>
+    <svg class="done-trail" viewBox="0 0 400 90" aria-hidden="true"><path d="M8 72C90 72 96 20 170 20s60 52 122 52 60-38 100-38"/></svg>
+    <h2 id="doneTitle" tabindex="-1">Your car is set</h2>
+    <p id="doneText"></p>
+    <p class="note">This is a preview. No booking was made and nothing was sent.</p>
+    <button class="btn" type="button" data-close>Done</button>
+  </div>
+</dialog>
+
+<script src="js/hero.js"></script>
+<script src="js/cars.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
